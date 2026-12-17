@@ -22,10 +22,14 @@ extern "C" {
 #endif
 
 /* Set 1 to run SMPS (when L201 is populated); 0 = safe LDO default */
+#ifndef DMC_USE_SMPS_SUPPLY
 #define DMC_USE_SMPS_SUPPLY      0
+#endif
 
 /* Set 1 to swap PC10/PC11 via UART CR2 SWAP if external USB-TTL TX/RX crossed */
+#ifndef DMC_VCP_SWAP_TXRX
 #define DMC_VCP_SWAP_TXRX        0
+#endif
 
 /* Master link: USART1 (PB6 TX -> TP304, PG10 RX <- TP305) */
 #define MCC_UART_TX_GPIO_Port    GPIOB
